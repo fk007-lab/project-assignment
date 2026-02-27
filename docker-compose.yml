@@ -11,6 +11,7 @@ services:
   master:
     container_name: master
     image: arjones/pyspark:2.4.5
+    mem_limit: 400m
     restart: always
     command: ["/opt/spark/sbin/start-master.sh"]
     environment:
@@ -28,11 +29,13 @@ services:
   worker1:
     container_name: worker1
     image: arjones/pyspark:2.4.5
+    mem_limit: 500m
     restart: always
     command: ["/opt/spark/sbin/start-slave.sh", "spark://master:7077"]
     environment:
       MASTER: spark://master:7077
       SPARK_NO_DAEMONIZE: 1
+      SPARK_WORKER_MEMORY: 400m
     depends_on:
       - master
     ports:
@@ -47,11 +50,13 @@ services:
   worker2:
     container_name: worker2
     image: arjones/pyspark:2.4.5
+    mem_limit: 500m
     restart: always
     command: ["/opt/spark/sbin/start-slave.sh", "spark://master:7077"]
     environment:
       MASTER: spark://master:7077
       SPARK_NO_DAEMONIZE: 1
+      SPARK_WORKER_MEMORY: 400m
     depends_on:
       - master
     ports:
@@ -66,6 +71,7 @@ services:
   jupyter:
     container_name: jupyter
     image: arjones/pyspark:2.4.5
+    mem_limit: 600m
     restart: always
     environment:
       MASTER: spark://master:7077

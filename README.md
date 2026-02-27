@@ -51,6 +51,26 @@ This challenge is composed of following steps:
 - Use a visualization library to present your analysis results.
 - Any learnings/ challenges/ considerations/ assumptions, please document in [MyDocument.md](https://github.com/ProjectsForDataChapter/data_engineering_takehome1/blob/main/MyDocument.md)
 
+### Installation
+
+Requires **Python 3.12** and **Java 8+** (Java is required by Spark).
+
+Install all dependencies with:
+
+```bash
+pip install pyspark==3.5.0 plotly pandas
+```
+
+Or if running inside the provided virtual environment:
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install pyspark==3.5.0 plotly pandas
+```
+
+Alternatively, run the notebook — the first cell auto-installs any missing packages directly into the active kernel environment.
+
 ## Technical Support:
 
 1. Clone the parent repository to your local. 
